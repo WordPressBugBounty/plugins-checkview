@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'checkview/checkview',
-        'pretty_version' => 'v2.6.3',
-        'version' => '2.6.3.0',
-        'reference' => 'ef2ac92e7c7668806660a5bcff41868875003efe',
+        'pretty_version' => 'v2.6.4',
+        'version' => '2.6.4.0',
+        'reference' => '38761158d147356ab11a676309a0f67721173b8d',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'checkview/checkview' => array(
-            'pretty_version' => 'v2.6.3',
-            'version' => '2.6.3.0',
-            'reference' => 'ef2ac92e7c7668806660a5bcff41868875003efe',
+            'pretty_version' => 'v2.6.4',
+            'version' => '2.6.4.0',
+            'reference' => '38761158d147356ab11a676309a0f67721173b8d',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../../',
             'aliases' => array(),
