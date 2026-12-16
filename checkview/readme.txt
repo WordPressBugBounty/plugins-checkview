@@ -7,7 +7,7 @@ Tested up to: 7.2
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 2.6.7
+Stable tag: 2.6.10
 
 [CheckView](https://checkview.io/) automates WordPress form and WooCommerce testing, monitoring key flows to catch failures early before they cost you leads or sales everyday.
 
@@ -206,6 +206,19 @@ Support and test configuration are handled through the CheckView platform. Pleas
 3. CheckView general settings.
 
 == Changelog ==
+
+= 2.6.10 =
+* Tracking: When a test runs with Disable Actions on, the Stape Conversion Tracking plugin no longer sends the test order to your server container through its order webhooks. It also no longer adds the test's customer to Google Ads Customer Match. Until now a test order could be reported as a real sale this way. Purchase events that Stape sends from the browser are blocked separately by CheckView's test browser.
+* Tracking: A status change made outside the test is not covered, such as one made later by a payment gateway. Stape's one-time upload of past customers to Customer Match is not covered either.
+
+= 2.6.9 =
+* Contact Form 7: Its Google reCAPTCHA no longer loads on the pages a test opens. CheckView tried to remove it but usually did so before Contact Form 7 had added it. Until now an error from Google could stop the test from submitting the form.
+* Contact Form 7: The Cloudflare Turnstile built into Contact Form 7 6.2 or later no longer loads on the pages a test opens.
+* Contact Form 7: Your visitors still get both reCAPTCHA and Turnstile. Test pages served from a full-page cache are not covered by either change.
+
+= 2.6.8 =
+* WooCommerce: A test order no longer sends a "new order" alert to phones that use the WooCommerce mobile app (WooCommerce 10.7 or later). This applies whatever the test's Disable Actions setting. Until now tapping the alert opened an order CheckView had already deleted. Alerts sent by WordPress.com through Jetpack rather than by WooCommerce itself are not covered.
+* Admin: The footer credit on CheckView's settings page now links to CheckView and is hidden when CheckView hidden mode is on.
 
 = 2.6.7 =
 * WooCommerce: When a test runs with Disable Actions on, its order is no longer recorded with Avalara by WooCommerce AvaTax, or pushed or queued for QuickBooks by MyWorks Sync for QuickBooks Online when the order is placed or paid. A scheduled MyWorks sync that runs while the test order still exists is not covered.
@@ -749,6 +762,15 @@ Support and test configuration are handled through the CheckView platform. Pleas
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.6.10 =
+Stape users: with Disable Actions on, a test order no longer reaches your server container through Stape's order webhooks. Its customer is no longer added to Google Ads Customer Match.
+
+= 2.6.9 =
+Contact Form 7: its reCAPTCHA and built-in Cloudflare Turnstile no longer load during CheckView tests. Until now an error from Google could stop a test from submitting the form. Your visitors still get both.
+
+= 2.6.8 =
+WooCommerce 10.7 or later: CheckView test orders no longer send a "new order" alert to the WooCommerce mobile app.
 
 = 2.6.7 =
 ShipStation skips test orders. With Disable Actions on, test orders also stay out of AvaTax, QuickBooks and Kit. Your server no longer reports them to ad platforms via Facebook, Meta Pixel, PixelYourSite or Pinterest. Updating from 2.6.5 or earlier with Stripe? Check Stripe is not in test mode.
